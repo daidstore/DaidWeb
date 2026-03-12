@@ -651,13 +651,16 @@
             finally { button.disabled = false; button.innerHTML = originalBtnText; }
         });
 
-        // ==========================================
-        // 9. MUSIC PLAYER LOGIC (1 LAGU AJA)
+                // ==========================================
+        // 9. MUSIC PLAYER LOGIC (FIXED)
         // ==========================================
         let isPlaying = false;
         const audioEl = document.getElementById('bg-audio');
         const btnPlay = document.getElementById('btn-play');
         const musicDisc = document.getElementById('music-disc');
+
+        // BARIS INI WAJIB ADA: Samain nama file dengan yang ada di GitHub
+        audioEl.src = 'ssstik.io_1773154202460.mp3';
 
         function togglePlay() {
             if (isPlaying) {
@@ -665,16 +668,19 @@
                 btnPlay.innerHTML = '<i class="fa-solid fa-play text-sm"></i>';
                 musicDisc.classList.remove('animate-spin-slow');
             } else {
-                audioEl.play().catch(e => {
-                    showToast("Sistem butuh interaksi lo buat muter lagu. Klik play manual ya!", "error");
+                // Proses putar lagu
+                audioEl.play().then(() => {
+                    btnPlay.innerHTML = '<i class="fa-solid fa-pause text-sm"></i>';
+                    musicDisc.classList.add('animate-spin-slow');
+                }).catch(e => {
+                    showToast("Klik tombol Play sekali lagi ya bro!", "error");
                 });
-                btnPlay.innerHTML = '<i class="fa-solid fa-pause text-sm"></i>';
-                musicDisc.classList.add('animate-spin-slow');
             }
             isPlaying = !isPlaying;
         }
 
         btnPlay.addEventListener('click', togglePlay);
+
 
     </script>
 </body>
