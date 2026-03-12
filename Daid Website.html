@@ -1,0 +1,695 @@
+<!DOC<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Kece | Daid Web</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxBlue: '#6366f1',   /* DaidStore */
+                        luxGold: '#d4af37',   /* Barix */
+                        luxOrange: '#f97316', /* Chawis */
+                        luxPurple: '#a855f7', /* Blueprint */
+                        luxTeal: '#14b8a6',   /* AI / Success */
+                        luxWhatsApp: '#25D366', 
+                        luxAccent: '#e2e8f0', 
+                    },
+                    animation: {
+                        'spin-slow': 'spin 4s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; 
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f0f; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        
+        .progress-bar {
+            width: 0; 
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            body { cursor: none; }
+            .cursor-dot, .cursor-outline { display: block; }
+        }
+
+        .cursor-dot { width: 5px; height: 5px; background-color: #e2e8f0; }
+        .cursor-outline {
+            width: 30px; height: 30px;
+            border: 1px solid rgba(226, 232, 240, 0.3);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            grid-auto-rows: 350px;
+        }
+
+        @media (min-width: 1024px) {
+            .bento-grid { grid-template-columns: repeat(3, 1fr); }
+            .bento-large { grid-column: span 2; }
+        }
+
+        /* Spotlight Card Premium */
+        .spotlight-card {
+            position: relative;
+            background: rgba(10, 10, 12, 0.6);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+        }
+
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            top: var(--y, -100px);
+            left: var(--x, -100px);
+            width: 800px; 
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .spotlight-card:hover { transform: translateY(-4px); }
+        .spotlight-card:hover::before { opacity: 1; }
+
+        .card-luxBlue:hover { border-color: rgba(99, 102, 241, 0.3); }
+        .card-luxGold:hover { border-color: rgba(212, 175, 55, 0.3); }
+        .card-luxOrange:hover { border-color: rgba(249, 115, 22, 0.3); }
+        .card-luxPurple:hover { border-color: rgba(168, 85, 247, 0.3); }
+        .card-luxTeal:hover { border-color: rgba(20, 184, 166, 0.3); }
+
+        .spotlight-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-image-wrapper {
+            overflow: hidden;
+            border-radius: 1.5rem 1.5rem 0 0;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01) 0%, transparent 100%);
+        }
+
+        .project-image-wrapper i {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.6s ease;
+            color: #334155; 
+        }
+
+        .card-luxBlue:hover .project-image-wrapper i { transform: scale(1.05) translateY(-8px); color: #6366f1; text-shadow: 0 15px 40px rgba(99, 102, 241, 0.4); }
+        .card-luxGold:hover .project-image-wrapper i { transform: scale(1.05) translateY(-8px); color: #d4af37; text-shadow: 0 15px 40px rgba(212, 175, 55, 0.4); }
+        .card-luxOrange:hover .project-image-wrapper i { transform: scale(1.05) translateY(-8px); color: #f97316; text-shadow: 0 15px 40px rgba(249, 115, 22, 0.4); }
+        .card-luxPurple:hover .project-image-wrapper i { transform: scale(1.05) translateY(-8px); color: #a855f7; text-shadow: 0 15px 40px rgba(168, 85, 247, 0.4); }
+        .card-luxTeal:hover .project-image-wrapper i { transform: scale(1.05) translateY(-8px); color: #14b8a6; text-shadow: 0 15px 40px rgba(20, 184, 166, 0.4); }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        
+        .project-item { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* TOAST ANIMATION */
+        @keyframes slideDownIn {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes slideUpOut {
+            from { transform: translateY(0); opacity: 1; }
+            to { transform: translateY(-100%); opacity: 0; }
+        }
+        .toast-enter { animation: slideDownIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .toast-exit { animation: slideUpOut 0.4s ease-in forwards; }
+    </style>
+</head>
+<body class="bg-grid relative">
+
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-gray-600 to-gray-200 z-[100] w-0"></div>
+    
+    <div id="toast-container" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-[9999] flex flex-col gap-3 pointer-events-none w-[90%] md:w-auto max-w-md"></div>
+
+    <div id="particles-js"></div>
+
+    <nav class="fixed w-full z-50 bg-black/20 backdrop-blur-xl border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold tracking-widest text-white hover-target">DAID WEB</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+                <a href="#about" class="hover:text-white transition-colors hover-target">Tentang</a>
+                <a href="#skills" class="hover:text-white transition-colors hover-target">Senjata</a>
+                <a href="#projects" class="hover:text-white transition-colors hover-target">Projek</a>
+                <a href="#contact" class="hover:text-white transition-colors hover-target">Kontak</a>
+            </div>
+            <a href="#contact" class="bg-white text-black px-6 py-2 rounded-full font-medium text-sm hover:scale-105 transition-transform hover-target shadow-[0_0_20px_rgba(255,255,255,0.1)]">Ajak Kolab</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-block border border-white/10 text-gray-300 px-4 py-1.5 rounded-full text-xs font-medium mb-6 bg-white/5 backdrop-blur-md">
+                    <i class="fa-solid fa-code mr-2 text-luxBlue"></i> Bikin Web Makin Kece
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight tracking-tight">
+                    <span class="gradient-text">Daid Web</span><br>
+                    <span class="text-4xl md:text-5xl text-gray-500 font-medium">Software Engineer</span>
+                </h1>
+                <div class="text-lg md:text-xl text-gray-400 mt-6 h-16 md:h-12 font-mono font-light tracking-wide" id="typewriter"></div>
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <a href="#projects" class="hover-target bg-white text-black px-8 py-3.5 rounded-full font-semibold shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300">Cek Projek Gue</a>
+                </div>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000" class="relative flex justify-center items-center">
+                <div class="w-96 h-96 bg-luxBlue/10 rounded-full blur-[100px] absolute"></div>
+                <div class="relative w-full max-w-md h-[400px] bg-white/[0.02] backdrop-blur-xl rounded-3xl border border-white/5 flex flex-col items-center justify-center overflow-hidden hover-target group">
+                    <i class="fa-brands fa-react text-8xl text-gray-700 group-hover:text-luxBlue transition-colors duration-700 animate-[spin_12s_linear_infinite]"></i>
+                    <p class="mt-8 text-gray-500 font-mono text-xs tracking-[0.2em]">NGODING_MODE_ON</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-32 px-6 bg-black/40 border-y border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div data-aos="fade-up" class="text-center mb-20">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Senjata Andalan</h2>
+                <div class="w-12 h-1 bg-luxBlue mx-auto rounded-full opacity-50"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-3"><span class="font-medium text-gray-300">React / Next.js</span><span class="text-gray-500 text-sm">95%</span></div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="progress-bar bg-luxBlue h-full rounded-full" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-3"><span class="font-medium text-gray-300">Node.js / Express</span><span class="text-gray-500 text-sm">88%</span></div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="progress-bar bg-luxTeal h-full rounded-full" data-width="88%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-3"><span class="font-medium text-gray-300">TypeScript / Python</span><span class="text-gray-500 text-sm">90%</span></div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="progress-bar bg-luxPurple h-full rounded-full" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-3"><span class="font-medium text-gray-300">PostgreSQL / MongoDB</span><span class="text-gray-500 text-sm">85%</span></div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div class="progress-bar bg-luxGold h-full rounded-full" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div data-aos="fade-up" class="mb-16 flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Karya Pilihan</h2>
+                    <p class="text-gray-400 max-w-xl text-sm leading-relaxed">Kumpulan web, produk digital, dan eksperimen algoritma keren yang pernah gue kerjain sepenuh hati.</p>
+                </div>
+                
+                <div class="flex gap-1 bg-white/5 p-1 rounded-full border border-white/5 backdrop-blur-md">
+                    <button class="filter-btn active px-6 py-2 rounded-full bg-white/10 text-white text-xs font-semibold shadow-sm transition hover-target" data-filter="all">Semua</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-gray-400 hover:text-white text-xs font-semibold transition hover-target" data-filter="web">Web</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-gray-400 hover:text-white text-xs font-semibold transition hover-target" data-filter="ai">AI</button>
+                </div>
+            </div>
+
+            <div class="bento-grid" id="project-container">
+                
+                <div data-aos="fade-up" class="project-item spotlight-card card-luxBlue bento-large group cursor-pointer hover-target project-trigger" data-category="web" data-project="daidstore">
+                    <div class="spotlight-content p-1">
+                        <div class="project-image-wrapper relative group">
+                            <i class="fa-solid fa-store text-7xl"></i>
+                        </div>
+                        <div class="p-6 bg-[#0a0a0c]/80 backdrop-blur-xl rounded-xl mt-[-20px] mx-2 mb-2 border border-white/5 relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Platform DaidStore</h3>
+                                    <p class="text-gray-400 text-xs">Arsitektur toko digital masa kini.</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-luxBlue group-hover:text-white transition-all duration-300 shadow-sm">
+                                    <i class="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-mono font-medium text-luxBlue bg-luxBlue/10 px-3 py-1 rounded-full border border-luxBlue/20">Next.js</span>
+                                <span class="text-[10px] font-mono font-medium text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/5">Produk Digital</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="100" class="project-item spotlight-card card-luxGold group cursor-pointer hover-target project-trigger" data-category="web" data-project="barix">
+                    <div class="spotlight-content p-1">
+                        <div class="project-image-wrapper relative group">
+                            <i class="fa-solid fa-scissors text-7xl"></i>
+                        </div>
+                        <div class="p-5 bg-[#0a0a0c]/80 backdrop-blur-xl rounded-xl mt-[-20px] mx-2 mb-2 border border-white/5 relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="pr-2">
+                                    <h3 class="text-lg font-bold text-white mb-1">Barix Coffee</h3>
+                                    <p class="text-gray-400 text-xs">Web kece buat kopi & cukur.</p>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-luxGold group-hover:text-white transition-all duration-300 shrink-0">
+                                    <i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-mono font-medium text-luxGold bg-luxGold/10 px-3 py-1 rounded-full border border-luxGold/20">Web App</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" class="project-item spotlight-card card-luxOrange group cursor-pointer hover-target project-trigger" data-category="web" data-project="chawis">
+                    <div class="spotlight-content p-1">
+                        <div class="project-image-wrapper relative group">
+                            <i class="fa-solid fa-mug-hot text-7xl"></i>
+                        </div>
+                        <div class="p-5 bg-[#0a0a0c]/80 backdrop-blur-xl rounded-xl mt-[-20px] mx-2 mb-2 border border-white/5 relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="pr-2">
+                                    <h3 class="text-lg font-bold text-white mb-1">Chawis Coffee</h3>
+                                    <p class="text-gray-400 text-xs">Nongkrong virtual estetik.</p>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-luxOrange group-hover:text-white transition-all duration-300 shrink-0">
+                                    <i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-mono font-medium text-luxOrange bg-luxOrange/10 px-3 py-1 rounded-full border border-luxOrange/20">Web App</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="100" class="project-item spotlight-card card-luxPurple group cursor-pointer hover-target project-trigger" data-category="web" data-project="blueprint">
+                    <div class="spotlight-content p-1">
+                        <div class="project-image-wrapper relative group">
+                            <i class="fa-solid fa-book-open text-7xl"></i>
+                        </div>
+                        <div class="p-5 bg-[#0a0a0c]/80 backdrop-blur-xl rounded-xl mt-[-20px] mx-2 mb-2 border border-white/5 relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="pr-2">
+                                    <h3 class="text-lg font-bold text-white mb-1">The Mattdicx</h3>
+                                    <p class="text-gray-400 text-xs">Tempat rahasia cuan digital.</p>
+                                </div>
+                                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-luxPurple group-hover:text-white transition-all duration-300 shrink-0">
+                                    <i class="fa-solid fa-arrow-right -rotate-45 text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-mono font-medium text-luxPurple bg-luxPurple/10 px-3 py-1 rounded-full border border-luxPurple/20">Produk Digital</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="200" class="project-item spotlight-card card-luxTeal group cursor-pointer hover-target project-trigger" data-category="ai" data-project="ai">
+                    <div class="spotlight-content p-1">
+                        <div class="project-image-wrapper relative group">
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-1000">
+                                <div class="w-48 h-48 border border-luxTeal/20 rounded-full animate-ping" style="animation-duration: 3s;"></div>
+                            </div>
+                            <i class="fa-solid fa-rocket text-7xl relative z-10"></i>
+                        </div>
+                        <div class="p-6 bg-[#0a0a0c]/80 backdrop-blur-xl rounded-xl mt-[-20px] mx-2 mb-2 border border-white/5 relative z-10">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">AI Trajectory</h3>
+                                    <p class="text-gray-400 text-xs">Visualisasi pergerakan AI & Fisika.</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-luxTeal group-hover:text-white transition-all duration-300 shadow-sm">
+                                    <i class="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] font-mono font-medium text-luxTeal bg-luxTeal/10 px-3 py-1 rounded-full border border-luxTeal/20">Python</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="project-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden modal-overlay transition-opacity duration-300 opacity-0">
+        <div class="bg-[#0a0a0c] backdrop-blur-2xl border border-white/10 rounded-2xl max-w-xl w-full mx-4 p-8 relative transform scale-95 transition-transform duration-300 shadow-2xl" id="modal-box">
+            <button id="close-modal" class="absolute top-5 right-6 text-gray-500 hover:text-white text-2xl transition hover-target">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <section id="contact" class="py-32 px-6 bg-black/40 border-t border-white/5 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div data-aos="fade-up" class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Yuk Ngobrol!</h2>
+                <p class="text-gray-400 text-sm">Terbuka buat project freelance, kolaborasi seru, atau sekadar diskusi tech bareng.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white/[0.02] p-8 md:p-12 rounded-3xl border border-white/5 backdrop-blur-lg">
+                <div data-aos="fade-right" class="space-y-8 flex flex-col justify-center">
+                    
+                    <div id="copy-email-btn" class="flex items-center gap-5 group hover-target cursor-pointer">
+                        <div class="w-14 h-14 bg-white/5 rounded-full flex items-center justify-center text-gray-400 group-hover:bg-luxBlue group-hover:text-white transition-all duration-300 shadow-lg relative">
+                            <i class="fa-solid fa-copy text-lg group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Email Gue (Klik Buat Copy)</p>
+                            <h3 class="font-medium text-gray-200 group-hover:text-luxBlue transition-colors">afendii276@gmail.com</h3>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/62895359668761" target="_blank" class="flex items-center gap-5 group hover-target cursor-pointer">
+                        <div class="w-14 h-14 bg-white/5 rounded-full flex items-center justify-center text-gray-400 group-hover:bg-luxWhatsApp group-hover:text-white transition-all duration-300 shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-2xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">WhatsApp</p>
+                            <h3 class="font-medium text-gray-200 group-hover:text-luxWhatsApp transition-colors">+62 895-3596-68761</h3>
+                        </div>
+                    </a>
+
+                    <a href="https://goo.gl/maps/N5xxCy2WZroxRFqo7" target="_blank" class="flex items-center gap-5 group hover-target cursor-pointer">
+                        <div class="w-14 h-14 bg-white/5 rounded-full flex items-center justify-center text-gray-400 group-hover:bg-white group-hover:text-black transition-all duration-300 shadow-lg">
+                            <i class="fa-solid fa-location-dot text-lg group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-1">Basecamp</p>
+                            <h3 class="font-medium text-gray-200 group-hover:text-white transition-colors">Kudus, Indonesia</h3>
+                        </div>
+                    </a>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <form id="contact-form" action="https://formspree.io/f/xdawgzrw" method="POST" class="space-y-4 relative">
+                        <input type="text" name="name" placeholder="Nama Lo" required class="hover-target w-full bg-black/50 border border-white/10 rounded-xl px-5 py-4 text-sm focus:outline-none focus:border-luxBlue transition text-white">
+                        <input type="email" name="email" placeholder="Email Lo" required class="hover-target w-full bg-black/50 border border-white/10 rounded-xl px-5 py-4 text-sm focus:outline-none focus:border-luxBlue transition text-white">
+                        <textarea name="message" rows="4" placeholder="Tulis pesan, tawaran project, atau ide lo di sini..." required class="hover-target w-full bg-black/50 border border-white/10 rounded-xl px-5 py-4 text-sm focus:outline-none focus:border-luxBlue transition text-white resize-none"></textarea>
+                        <button type="submit" class="hover-target bg-white text-black px-8 py-4 rounded-xl font-bold text-sm hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 w-full mt-2 flex items-center justify-center gap-2">
+                            <span>Kirim Pesan Meluncur</span> <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="music-widget" class="fixed bottom-6 right-6 z-[90] flex items-center gap-3 bg-[#0a0a0c]/80 backdrop-blur-xl border border-white/10 p-2 pr-5 rounded-full shadow-2xl transition-all duration-300 hover:border-luxBlue/50 group">
+        <div id="music-disc" class="w-10 h-10 rounded-full bg-[#111] border-2 border-gray-700 flex items-center justify-center shadow-inner relative overflow-hidden">
+            <div class="absolute w-3 h-3 bg-luxBlue rounded-full shadow-[0_0_10px_#6366f1]"></div>
+            <i class="fa-solid fa-music text-[10px] text-white/50 absolute z-10"></i>
+        </div>
+        <div class="flex flex-col justify-center">
+            <p id="music-title" class="text-xs font-semibold text-gray-300 max-w-[100px] md:max-w-[150px] truncate mb-0.5">Titik² Ujung Doa</p>
+            <div class="flex items-center gap-4">
+                <button id="btn-play" class="text-gray-400 hover:text-white transition hover-target"><i class="fa-solid fa-play text-sm"></i></button>
+                </div>
+        </div>
+        <audio id="bg-audio" preload="none" loop>
+            <source src="lagu2.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <footer class="py-8 px-6 border-t border-white/5 text-center text-gray-600 text-xs font-mono relative z-10 bg-[#050505] pb-24 md:pb-8">
+        <p>© 2026 Daid Web. Dibuat dengan keringat dan kopi. ☕</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // 1. Toast Notification Logic
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const isSuccess = type === 'success';
+            const iconClass = isSuccess ? 'fa-circle-check text-luxTeal' : 'fa-circle-exclamation text-red-500';
+            const borderClass = isSuccess ? 'border-luxTeal/30' : 'border-red-500/30';
+            const bgClass = isSuccess ? 'bg-luxTeal/10' : 'bg-red-500/10';
+
+            toast.className = `toast-enter flex items-center gap-4 bg-[#0a0a0c]/95 backdrop-blur-xl border ${borderClass} px-5 py-4 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] pointer-events-auto`;
+            toast.innerHTML = `<div class="flex-shrink-0 ${bgClass} w-10 h-10 rounded-full flex items-center justify-center"><i class="fa-solid ${iconClass} text-xl"></i></div><p class="text-white text-sm font-medium leading-relaxed">${message}</p>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 400); 
+            }, 4000);
+        }
+
+        // 2. Initialize AOS & Particles
+        AOS.init({ duration: 800, once: true, offset: 50 });
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 30, density: { enable: true, value_area: 1000 } },
+                color: { value: ['#6366f1', '#d4af37', '#f97316', '#a855f7', '#14b8a6'] },
+                shape: { type: 'circle' },
+                opacity: { value: 0.15, random: true },
+                size: { value: 2, random: true },
+                line_linked: { enable: true, distance: 200, color: '#ffffff', opacity: 0.03, width: 1 },
+                move: { enable: true, speed: 0.8, direction: 'none', random: true, out_mode: 'out' }
+            },
+            interactivity: { detect_on: 'window', events: { onhover: { enable: true, mode: 'bubble' }, onclick: { enable: true, mode: 'push' } }, modes: { bubble: { distance: 250, size: 4, duration: 2, opacity: 0.3 } } },
+            retina_detect: true
+        });
+
+        // 3. Custom Cursor
+        const cursorDot = document.querySelector("[data-cursor-dot]");
+        const cursorOutline = document.querySelector("[data-cursor-outline]");
+        const hoverTargets = document.querySelectorAll(".hover-target, a, button, input, textarea, #copy-email-btn");
+
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX; const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`; cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 150, fill: "forwards" });
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener("mouseover", () => {
+                cursorOutline.style.width = "50px"; cursorOutline.style.height = "50px";
+                cursorOutline.style.backgroundColor = "rgba(255, 255, 255, 0.05)"; cursorOutline.style.borderColor = "rgba(255, 255, 255, 0.5)";
+            });
+            target.addEventListener("mouseout", () => {
+                cursorOutline.style.width = "30px"; cursorOutline.style.height = "30px";
+                cursorOutline.style.backgroundColor = "transparent"; cursorOutline.style.borderColor = "rgba(226, 232, 240, 0.3)";
+            });
+        });
+
+        // 4. Scroll & Navbar
+        window.addEventListener("scroll", () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("scroll-progress").style.width = (winScroll / height) * 100 + "%";
+            
+            const nav = document.getElementById("navbar");
+            if (winScroll > 50) { nav.classList.add("bg-black/60", "shadow-sm"); nav.classList.remove("bg-black/20"); } 
+            else { nav.classList.add("bg-black/20"); nav.classList.remove("bg-black/60", "shadow-sm"); }
+        });
+
+        // 5. Progress Bar
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.getAttribute('data-width');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.progress-bar').forEach(bar => observer.observe(bar));
+
+        // 6. Typewriter
+        const twText = "Lagi nyiapin sistem...\nNgeload data...\nSistem siap jalan, bro!";
+        const twElement = document.getElementById('typewriter');
+        let twIndex = 0;
+        function typeWriter() {
+            if (twIndex < twText.length) {
+                twElement.innerHTML += (twText.charAt(twIndex) === '\n') ? '<br/>' : twText.charAt(twIndex);
+                twIndex++;
+                setTimeout(typeWriter, Math.random() * 40 + 30);
+            } else { twElement.innerHTML += '<span class="animate-pulse text-gray-500">_</span>'; }
+        }
+        setTimeout(typeWriter, 1000);
+
+        // 7. Spotlight & Filter & Modal Logic 
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--x', `${e.clientX - rect.left}px`); card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectItems = document.querySelectorAll('.project-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => { b.classList.remove('bg-white/10', 'text-white'); b.classList.add('text-gray-400'); });
+                btn.classList.add('bg-white/10', 'text-white'); btn.classList.remove('text-gray-400');
+                const filterValue = btn.getAttribute('data-filter');
+                projectItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block'; setTimeout(() => { item.style.opacity = '1'; }, 50);
+                    } else {
+                        item.style.opacity = '0'; setTimeout(() => { item.style.display = 'none'; }, 400);
+                    }
+                });
+            });
+        });
+
+        const modal = document.getElementById('project-modal');
+        const modalBox = document.getElementById('modal-box');
+        const modalContent = document.getElementById('modal-content');
+        const projectData = {
+            'daidstore': { icon: 'fa-store', title: 'Platform DaidStore', tech: 'Next.js, Prisma, Stripe', desc: 'E-commerce kece khusus buat jualan produk digital. Transaksi aman, gampang dikelola, dan anti lemot.', colorClass: 'text-luxBlue', btnClass: 'bg-luxBlue text-white hover:bg-white hover:text-black', link: 'https://lynk.id/daid' },
+            'barix': { icon: 'fa-scissors', title: 'Barix Coffee & Barbershop', tech: 'Web Application', desc: 'Landing page super smooth buat Barix. Desainnya dibikin senyaman mungkin biar orang yang liat langsung pengen mampir ngopi atau potong rambut.', colorClass: 'text-luxGold', btnClass: 'bg-luxGold text-black hover:bg-white', link: 'https://barix-coffe-and-barbershoop.base44.app/' },
+            'chawis': { icon: 'fa-mug-hot', title: 'Chawis Coffee Shop', tech: 'Web Application', desc: 'Web interaktif nan estetik buat Chawis Coffee Shop di Rembang. Responsif banget pas dibuka di HP, pokoknya cocok buat nongkrong virtual.', colorClass: 'text-luxOrange', btnClass: 'bg-luxOrange text-white hover:bg-white hover:text-black', link: 'https://chawis-coffee-shop-rembang.base44.app/?fbclid=PAT01DUAQecY9leHRuA2FlbQIxMABzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadmSpYUR6rh0dkhqJnSO7d-Lu4QlbI4ygWFzeCQVI4m1Hve564o9WXgOLwSsQ_aem_P9p5LqGuLahLx1lh6CRG2A' },
+            'blueprint': { icon: 'fa-book-open', title: 'The Mattdicx Blueprint', tech: 'Digital Product', desc: 'Platform buat distribusi e-book edukasi. Fokus ke materi gimana caranya manfaatin AI tools buat bikin konten yang bisa ngehasilin cuan.', colorClass: 'text-luxPurple', btnClass: 'bg-luxPurple text-white hover:bg-white hover:text-black', link: '#' },
+            'ai': { icon: 'fa-rocket', title: 'AI Trajectory Visualizer', tech: 'Python, TensorFlow, Three.js', desc: 'Tools visualisasi super rumit buat nebak arah pergerakan objek. Pakai algoritma fisika dan AI buat nampilin datanya. Keren pokoknya!', colorClass: 'text-luxTeal', btnClass: 'bg-luxTeal text-white hover:bg-white hover:text-black', link: '#' }
+        };
+
+        document.querySelectorAll('.project-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const data = projectData[trigger.getAttribute('data-project')];
+                const buttonHTML = data.link !== '#' ? `<a href="${data.link}" target="_blank" class="${data.btnClass} inline-block text-center transition-all duration-300 px-8 py-3 rounded-xl font-semibold text-sm w-full hover-target">Liat Live-nya Cus!</a>` : `<button class="${data.btnClass} opacity-50 cursor-not-allowed transition-all duration-300 px-8 py-3 rounded-xl font-semibold text-sm w-full">Sabar Bro, Belum Rilis</button>`;
+                modalContent.innerHTML = `<div class="mb-6"><i class="fa-solid ${data.icon} text-5xl ${data.colorClass} opacity-90"></i></div><h3 class="text-2xl font-bold mb-2 text-white tracking-tight">${data.title}</h3><p class="${data.colorClass} font-mono text-xs font-medium mb-6 uppercase tracking-wider">${data.tech}</p><p class="text-gray-400 text-sm mb-10 leading-relaxed">${data.desc}</p>${buttonHTML}`;
+                modal.classList.remove('hidden'); setTimeout(() => { modal.classList.remove('opacity-0'); modalBox.classList.remove('scale-95'); modalBox.classList.add('scale-100'); }, 10);
+            });
+        });
+
+        document.getElementById('close-modal').addEventListener('click', closeModalFn);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModalFn(); });
+        function closeModalFn() { modal.classList.add('opacity-0'); modalBox.classList.remove('scale-100'); modalBox.classList.add('scale-95'); setTimeout(() => modal.classList.add('hidden'), 300); }
+
+        // 8. Contact Functions
+        document.getElementById('copy-email-btn').addEventListener('click', function() {
+            const email = "afendii276@gmail.com";
+            navigator.clipboard.writeText(email).then(() => { showToast(`Email <b>${email}</b> udah ke-copy. Tinggal paste aja bro!`, 'success'); }).catch(err => { showToast("Waduh, gagal nge-copy nih.", 'error'); });
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault(); const form = e.target; const button = form.querySelector('button[type="submit"]'); const originalBtnText = button.innerHTML;
+            button.disabled = true; button.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Lagi meluncur...';
+            try {
+                const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+                if (response.ok) { showToast('Mantap! Pesan lo udah nyampe di inbox gue. 🚀', 'success'); form.reset(); } 
+                else { showToast("Waduh, ada masalah teknis nih bro. Chat WA aja ya!", 'error'); }
+            } catch (error) { showToast('Koneksi internet bermasalah, bro!', 'error'); } 
+            finally { button.disabled = false; button.innerHTML = originalBtnText; }
+        });
+
+        // ==========================================
+        // 9. MUSIC PLAYER LOGIC (1 LAGU AJA)
+        // ==========================================
+        let isPlaying = false;
+        const audioEl = document.getElementById('bg-audio');
+        const btnPlay = document.getElementById('btn-play');
+        const musicDisc = document.getElementById('music-disc');
+
+        function togglePlay() {
+            if (isPlaying) {
+                audioEl.pause();
+                btnPlay.innerHTML = '<i class="fa-solid fa-play text-sm"></i>';
+                musicDisc.classList.remove('animate-spin-slow');
+            } else {
+                audioEl.play().catch(e => {
+                    showToast("Sistem butuh interaksi lo buat muter lagu. Klik play manual ya!", "error");
+                });
+                btnPlay.innerHTML = '<i class="fa-solid fa-pause text-sm"></i>';
+                musicDisc.classList.add('animate-spin-slow');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        btnPlay.addEventListener('click', togglePlay);
+
+    </script>
+</body>
+</html>
+
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
